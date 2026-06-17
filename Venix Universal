@@ -29,8 +29,7 @@ local GetPlayer = function(Name)
     end
 end
 
-local Message = function(_Title, _Text, Time)
-    game:GetService("StarterGui"):SetCore("SendNotification", {Title = _Title, Text = _Text, Duration = Time})
+local Message = function(...)
 end
 
 local SkidFling = function(TargetPlayer)
