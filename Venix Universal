@@ -66,7 +66,7 @@ local SkidFling = function(TargetPlayer)
             getgenv().OldPos = RootPart.CFrame
         end
         if THumanoid and THumanoid.Sit and not AllBool then
-            return Message("Error Occurred", "Targeting is sitting", 5) -- u can remove dis part if u want lol
+            return Message("Error Occurred", "Targeting is sitting", 1) -- u can remove dis part if u want lol
         end
         if THead then
             workspace.CurrentCamera.CameraSubject = THead
@@ -173,7 +173,7 @@ local SkidFling = function(TargetPlayer)
         elseif not TRootPart and not THead and Accessory and Handle then
             SFBasePart(Handle)
         else
-            return Message("Error Occurred", "Target is missing everything", 5)
+            return Message("Error Occurred", "Target is missing everything", 1)
         end
         
         BV:Destroy()
@@ -193,11 +193,11 @@ local SkidFling = function(TargetPlayer)
         until (RootPart.Position - getgenv().OldPos.p).Magnitude < 25
         workspace.FallenPartsDestroyHeight = getgenv().FPDH
     else
-        return Message("Error Occurred", "Random error", 5)
+        return Message("Error Occurred", "Random error", 1)
     end
 end
 
-if not Welcome then Message("Script por Venix hub", "Aproveita!", 2) end
+if not Welcome then Message("Script por Venix hub", "Aproveita!", 1) end
 getgenv().Welcome = true
 if Targets[1] then for _,x in next, Targets do GetPlayer(x) end else return end
 
@@ -215,9 +215,9 @@ for _,x in next, Targets do
                 SkidFling(TPlayer)
             end
         else
-            Message("Error Occurred", "This user is whitelisted! (Owner)", 5)
+            Message("Error Occurred", "This user is whitelisted! (Owner)", 1)
         end
     elseif not GetPlayer(x) and not AllBool then
-        Message("Error Occurred", "Username Invalid", 5)
+        Message("Error Occurred", "Username Invalid", 1)
     end
 end
